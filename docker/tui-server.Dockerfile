@@ -12,6 +12,9 @@ RUN apk add --no-cache git ca-certificates
 # Copy go mod files
 COPY apps/tui-server/go.mod apps/tui-server/go.sum ./apps/tui-server/
 
+# Local replace target in go.mod must exist before `go mod download`
+COPY apps/tui-server/stubs/ ./apps/tui-server/stubs/
+
 # Download dependencies
 WORKDIR /build/apps/tui-server
 RUN go mod download

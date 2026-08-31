@@ -3,9 +3,11 @@ package main
 import (
 	"context"
 	"errors"
+	"net"
 	"os"
 	"os/signal"
 	"strconv"
+	"sync"
 	"syscall"
 	"time"
 
@@ -298,6 +300,7 @@ func getEnvFloat(key string, defaultValue float64) float64 {
 
 // SessionCounter tracks sessions per IP for rate limiting
 type SessionCounter struct {
+	mu       sync.Mutex
 	counts   map[string]int
 	maxPerIP int
 }
@@ -309,16 +312,30 @@ func NewSessionCounter(maxPerIP int) *SessionCounter {
 	}
 }
 
-func (sc *SessionCounter) Acquire(addr string) bool {
-	ip := addr
-	if colonIdx := len(addr) - 1; colonIdx > 0 {
-		for i := len(addr) - 1; i >= 0; i-- {
-			if addr[i] == ':' {
-				ip = addr[:i]
-				break
-			}
-		}
+// hostOf strips the port from a remote address, falling back to the raw value.
+func hostOf(addr string) string {
+	if host, _, err := net.SplitHostPort(addr); err == nil {
+		return host
 	}
+	return addr
+}
+
+// isLoopback reports whether host is a loopback address. Sessions arriving from
+// loopback are the local ttyd bridge or a cloudflared tunnel, not distinct
+// visitors, so the per-IP cap would otherwise throttle every visitor as one.
+func isLoopback(host string) bool {
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+func (sc *SessionCounter) Acquire(addr string) bool {
+	ip := hostOf(addr)
+	if isLoopback(ip) {
+		return true
+	}
+
+	sc.mu.Lock()
+	defer sc.mu.Unlock()
 
 	if sc.counts[ip] >= sc.maxPerIP {
 		return false
@@ -328,15 +345,13 @@ func (sc *SessionCounter) Acquire(addr string) bool {
 }
 
 func (sc *SessionCounter) Release(addr string) {
-	ip := addr
-	if colonIdx := len(addr) - 1; colonIdx > 0 {
-		for i := len(addr) - 1; i >= 0; i-- {
-			if addr[i] == ':' {
-				ip = addr[:i]
-				break
-			}
-		}
+	ip := hostOf(addr)
+	if isLoopback(ip) {
+		return
 	}
+
+	sc.mu.Lock()
+	defer sc.mu.Unlock()
 
 	if sc.counts[ip] > 0 {
 		sc.counts[ip]--

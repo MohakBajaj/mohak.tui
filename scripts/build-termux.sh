@@ -18,8 +18,10 @@ bun install --frozen-lockfile
 echo "Compiling TUI server for linux/arm64..."
 (
   cd "$ROOT_DIR/apps/tui-server"
+  TERMUX_GO_TOOLCHAIN="${GOTOOLCHAIN:-go1.25.6}"
   GOMODCACHE="$GO_MOD_CACHE" \
     GOCACHE="$GO_BUILD_CACHE" \
+    GOTOOLCHAIN="$TERMUX_GO_TOOLCHAIN" \
     GOOS=linux \
     GOARCH=arm64 \
     go build -o "$BIN_PATH" .
