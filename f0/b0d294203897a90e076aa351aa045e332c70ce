@@ -1,0 +1,49 @@
+apps/tui-server/stubs/clipboard/clipboard.go
+  2ccb68cde55091a6 1-15
+apps/tui-server/stubs/clipboard/go.mod
+  2ccb68cde55091a6 1-3
+docker/tui-server.Dockerfile
+  s_128db40309b7ef::t_46920db08d1a30 15-17
+apps/tui-server/main.go
+  s_128db40309b7ef::t_1437864102bdb7 323-330,333-334,349-350
+  s_128db40309b7ef::t_8c961ce2fe6717 6,10,303,315-322,332,337-339,348,353-354
+  s_128db40309b7ef::t_1072b4725c7755 355
+apps/tui-server/main_test.go
+  s_128db40309b7ef::t_5b8910d5672b3d 1-62
+apps/tui-server/go.mod
+  2ccb68cde55091a6 5-6
+  s_128db40309b7ef::t_9951bbd8f71b0c 13-14
+scripts/build-termux.sh
+  2ccb68cde55091a6 21,24
+apps/tui-server/go.sum
+  s_128db40309b7ef::t_097fb20df821db 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "f0b0d294203897a90e076aa351aa045e332c70ce",
+  "prompts": {
+    "2ccb68cde55091a6": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fd04da4e-32ce-47b0-b8be-23db039eed1b",
+        "model": "gpt-5.4-medium"
+      },
+      "human_author": "Mohak Bajaj <bmohak87@gmail.com>",
+      "total_additions": 22,
+      "total_deletions": 0,
+      "accepted_lines": 22,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_128db40309b7ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b10c9d5c-f04e-4d1f-aae6-97981d002927",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Mohak Bajaj <bmohak87@gmail.com>"
+    }
+  }
+}
