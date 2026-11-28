@@ -1,32 +1,23 @@
 {
   "name": "Mohak Bajaj",
   "title": "Full Stack Architect & DevOps Engineer",
-  "tagline": "Adaptable, Resilient, Amicable",
+  "tagline": "I build platforms and the pipelines that ship them, mostly in public.",
   "contact": {
     "email": "bmohak87@gmail.com",
     "website": "bmohak.xyz",
-    "github": "github.com/mohak-bajaj",
-    "linkedin": "linkedin.com/in/MohakBajaj",
+    "github": "github.com/MohakBajaj",
+    "linkedin": "linkedin.com/in/mohak-bajaj",
     "twitter": "@MohakBajaj5"
   },
-  "summary": "Motivated Software Engineer specializing in DevOps and Full-Stack Development. With hands-on experience in cutting-edge technologies like React, Node.js, Docker, Kubernetes, and AWS, I am passionate about building scalable and efficient solutions. My expertise spans developing robust applications, managing CI/CD pipelines, and optimizing cloud infrastructure for reliability and performance.",
+  "summary": "Full stack architect and DevOps engineer in Delhi NCR, building CambrianEdge.ai, an AI-native marketing platform, and shipping side projects in public. I build with coding agents every day and review every diff before it merges. With a CSE degree specialised in DevOps, I care as much about the pipeline and runtime as the application running on top of them.",
   "experience": [
     {
-      "company": "Gutenberg Communications",
+      "company": "CambrianEdge.ai",
       "role": "Full Stack Architect",
       "period": "Dec 2024 - Present",
       "highlights": [
-        "Leading architecture and development of AI-powered marketing solutions",
-        "Designing scalable systems for enterprise clients"
-      ]
-    },
-    {
-      "company": "rtCamp",
-      "role": "Associate Software Engineer",
-      "period": "Jan 2025 - Apr 2025",
-      "highlights": [
-        "Contributed to WordPress VIP and enterprise solutions",
-        "Worked on performance optimization and scalability"
+        "Own the architecture and end-to-end engineering of CambrianEdge, an AI-native marketing platform",
+        "Build production systems, deployment pipelines, and the unglamorous infrastructure that keeps enterprise workloads reliable"
       ]
     },
     {
@@ -34,10 +25,9 @@
       "role": "Full Stack Developer Intern",
       "period": "Jun 2024 - Dec 2024",
       "highlights": [
-        "Designed and implemented cutting-edge AI solutions for marketing workflows",
-        "Built feature-rich admin dashboard with real-time data visualization",
-        "Developed real-time collaboration functionalities",
-        "Worked with Rich Text Editors, OpenAI Assistant API"
+        "Built AI-assisted marketing and content workflows shipped to multiple client teams",
+        "Created a real-time admin dashboard for monitoring usage, managing workflows, and surfacing live metrics",
+        "Implemented collaborative rich-text editing wired into the OpenAI Assistant API"
       ]
     },
     {
@@ -45,33 +35,61 @@
       "role": "Full Stack Developer Intern",
       "period": "Jun 2023 - Jul 2023",
       "highlights": [
-        "Developed multi-channel marketing communication platform",
-        "Built pm2 application monitoring system for stability",
-        "Integrated in-house OAuth system for improved security"
+        "Built a multi-channel marketing communication platform to handle reliable message delivery",
+        "Shipped a monitoring layer for pm2 services to catch crashes and track runtime performance",
+        "Integrated an in-house OAuth flow to tighten auth and cut friction out of sign-in"
       ]
     }
   ],
   "skills": {
     "languages": [
-      "JavaScript",
       "TypeScript",
-      "Python",
       "Go",
-      "Java",
-      "C++",
-      "Dart"
+      "Rust",
+      "Python",
+      "Zig"
     ],
-    "frontend": ["React", "Next.js", "TailwindCSS", "HTML/CSS"],
-    "backend": ["Node.js", "Express.js", "Flask", "Hono"],
-    "databases": ["MongoDB", "PostgreSQL", "Redis"],
-    "devops": ["Docker", "Kubernetes", "AWS", "CI/CD", "Jenkins", "Ansible"],
-    "tools": ["Grafana", "Prometheus", "GitHub Actions"],
-    "mobile": ["Flutter"]
+    "frontend": [
+      "React",
+      "Next.js",
+      "TanStack Start",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Base UI"
+    ],
+    "backend": [
+      "Bun",
+      "Hono",
+      "Elysia",
+      "Zod",
+      "AI SDK"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "Redis"
+    ],
+    "devops": [
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "Vercel",
+      "GitHub Actions",
+      "Turborepo"
+    ],
+    "tools": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "SigNoz",
+      "evlog",
+      "Jujutsu"
+    ],
+    "mobile": []
   },
   "education": [
     {
       "institution": "University of Petroleum and Energy Studies",
-      "degree": "B. Tech. CSE spl. DevOps",
+      "degree": "B.Tech, Computer Science & Engineering (DevOps)",
       "location": "Dehradun",
       "period": "2021 - 2025",
       "score": "8.31 CGPA"
@@ -80,15 +98,39 @@
       "institution": "Preet Public School",
       "degree": "XII Standard (CBSE)",
       "location": "Delhi",
-      "period": "2018 - 2019",
+      "period": "2019 - 2020",
       "score": "89%"
     }
   ],
   "achievements": [
-    "3rd position in INFAthon4.0, Informatica's nationwide coding competition",
-    "Participated in eYantra at IIT Bombay (2021)",
-    "Secretary of Xe-Tech Club, UPES established by Xebia",
-    "Organized XeFest at UPES (2023)",
-    "Volunteered at Adharshila NGO as IT Teacher"
+    "Spoke live at Microsoft Build //localhost in Gurugram (From CLI to PR, no slides safety net)",
+    "Mentored and judged EQUINOX, a 36-hour hackathon with ~50 teams at Zenith School of AI and Google Developer Groups",
+    "Placed third at INFAthon 4.0, Informatica's nationwide coding competition",
+    "Competed in eYantra at IIT Bombay (2021)",
+    "Served as Secretary of the Xe-Tech Club at UPES (established by Xebia) and organised XeFest",
+    "Volunteered as an IT teacher at Adharshila NGO"
+  ],
+  "writing": [
+    {
+      "title": "20 Rust Concepts You Need Before Merging Claude's Code",
+      "description": "The 20 Rust ideas you need to review AI-written Rust, and what to catch when the agent gets sloppy.",
+      "date": "2026-11-26",
+      "source": "Medium",
+      "url": "medium.com/p/4fbd5f53daf8"
+    },
+    {
+      "title": "Linus didn't ban AI from the kernel. He banned 41,197 lines in -rc5.",
+      "description": "92% of the \"AI slop\" EXT4 pull was tests. The real Linux story this year: finding deep bugs got cheap, and reviewing the fixes didn't.",
+      "date": "2026-11-25",
+      "source": "Medium",
+      "url": "medium.com/p/f258f2b31adf"
+    },
+    {
+      "title": "Hello, world",
+      "description": "Why this site is a timeline instead of a hero section, and what it is actually built out of.",
+      "date": "2026-08-23",
+      "source": "bmohak.xyz",
+      "url": "bmohak.xyz/writing/hello-world"
+    }
   ]
 }

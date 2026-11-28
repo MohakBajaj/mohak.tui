@@ -37,6 +37,16 @@ type Resume struct {
 		Score       string `json:"score"`
 	} `json:"education"`
 	Achievements []string `json:"achievements"`
+	Writing      []Post   `json:"writing"`
+}
+
+// Post is a published piece of writing, newest first in resume.json
+type Post struct {
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Date        string `json:"date"`
+	Source      string `json:"source"`
+	URL         string `json:"url"`
 }
 
 // Experience represents work experience

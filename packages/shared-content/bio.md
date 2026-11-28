@@ -1,29 +1,29 @@
 # About Mohak Bajaj
 
-Hey! I'm Mohak — Full Stack Architect & DevOps Engineer passionate about building scalable solutions.
+Hey! I'm Mohak, a Full Stack Architect & DevOps Engineer in Delhi NCR.
 
 ## Current Role
 
-Working as **Full Stack Architect** at Gutenberg Communications, leading AI-powered marketing solutions.
+**Full Stack Architect** at CambrianEdge.ai, where I design and build an AI-native marketing platform. My degree is in CSE with a DevOps specialisation, so I care as much about the pipeline and runtime as the app on top.
 
-## Philosophy
+## How I Work
 
-- **Build to scale** — Handle growth gracefully
-- **Automate everything** — DRY principle
-- **Ship fast** — Perfect is the enemy of done
+- **Agents daily, every diff reviewed** - Most of my code is drafted with coding agents and reviewed line by line
+- **AI earns its place** - If the model isn't doing real work the user notices, it doesn't ship
+- **Ship in public** - Build tools in the open, write about what broke
 
 ## Tech Stack
 
-- **Languages:** JS, TS, Python, Go, Java
-- **Frontend:** React, Next.js, TailwindCSS
-- **Backend:** Node.js, Express, Flask
-- **DevOps:** Docker, K8s, AWS, CI/CD
-- **Databases:** MongoDB, PostgreSQL, Redis
+- **Languages:** TypeScript, Go, Rust, Python, Zig
+- **Web:** React, Next.js, TanStack Start, Tailwind
+- **Native & TUI:** Bubble Tea, Wish, Rune, Electron
+- **Backend:** Bun, Hono, Elysia
+- **Infra:** Docker, K8s, AWS, Vercel, PostgreSQL, Redis
 
-## Achievements
+## Highlights
 
-- **3rd place** at INFAthon4.0 (Informatica)
-- **Secretary** of Xe-Tech Club, UPES
-- Participated in **eYantra** at IIT Bombay
+- Spoke live at **Microsoft Build //localhost** in Gurugram
+- Mentored and judged **EQUINOX**, a 36-hour hackathon (~50 teams)
+- **3rd place** at INFAthon 4.0 (Informatica)
 
 Type `/projects` to see my work or just chat!

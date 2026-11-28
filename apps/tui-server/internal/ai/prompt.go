@@ -98,7 +98,7 @@ func (b *PromptBuilder) buildContextForIntent(intent QueryIntent) string {
 
 	switch intent {
 	case IntentGreeting, IntentAbout:
-		sections = append(sections, "# BIO\n"+b.bio, buildContactSection(b.resume))
+		sections = append(sections, "# BIO\n"+b.bio, buildWritingSection(b.resume), buildContactSection(b.resume))
 	case IntentExperience:
 		sections = append(sections, buildExperienceSection(b.resume))
 	case IntentSkills:
@@ -132,6 +132,7 @@ func (b *PromptBuilder) buildContextForIntent(intent QueryIntent) string {
 			buildProjectsSection(b.projects),
 			buildEducationSection(b.resume),
 			buildAchievementsSection(b.resume),
+			buildWritingSection(b.resume),
 			buildContactSection(b.resume),
 		)
 	}
@@ -161,16 +162,23 @@ func buildSkillsSection(resume *content.Resume) string {
 • **Backend:** %s
 • **Databases:** %s
 • **DevOps:** %s
-• **Tools:** %s
-• **Mobile:** %s`,
+• **Tools:** %s`,
 		strings.Join(resume.Skills.Languages, ", "),
 		strings.Join(resume.Skills.Frontend, ", "),
 		strings.Join(resume.Skills.Backend, ", "),
 		strings.Join(resume.Skills.Databases, ", "),
 		strings.Join(resume.Skills.DevOps, ", "),
 		strings.Join(resume.Skills.Tools, ", "),
-		strings.Join(resume.Skills.Mobile, ", "),
 	)
+}
+
+func buildWritingSection(resume *content.Resume) string {
+	parts := make([]string, 0, len(resume.Writing))
+	for _, post := range resume.Writing {
+		parts = append(parts, fmt.Sprintf("• **%s** (%s, %s): %s %s", post.Title, post.Source, post.Date, post.Description, post.URL))
+	}
+
+	return "# WRITING\n" + strings.Join(parts, "\n")
 }
 
 func buildProjectsSection(projects *content.Projects) string {

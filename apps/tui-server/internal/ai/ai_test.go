@@ -67,10 +67,14 @@ func TestPromptBuilderBuildSystemPrompt(t *testing.T) {
 	builder := NewPromptBuilder(resume, projects, bio)
 	prompt := builder.BuildSystemPrompt("how does this tui work")
 
-	for _, expected := range []string{"## CONTEXT", "SSH TUI Portfolio", "Tech Stack:"} {
+	for _, expected := range []string{"## CONTEXT", "mohak.tui", "Tech Stack:"} {
 		if !strings.Contains(prompt, expected) {
 			t.Fatalf("prompt missing %q", expected)
 		}
+	}
+
+	if about := builder.BuildSystemPrompt("tell me about mohak"); !strings.Contains(about, "# WRITING") {
+		t.Fatal("about prompt missing writing section")
 	}
 }
 

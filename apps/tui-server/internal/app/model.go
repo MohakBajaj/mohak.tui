@@ -28,6 +28,7 @@ const (
 	ViewProjectDetail
 	ViewResume
 	ViewExperience
+	ViewWriting
 )
 
 // ChatMessage represents a message in the chat history
@@ -281,6 +282,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.view = ViewExperience
 				m.updateViewport()
 				return m, nil
+			case "ctrl+t":
+				m.view = ViewWriting
+				m.updateViewport()
+				return m, nil
 			case "ctrl+w":
 				// Go home/welcome
 				m.view = ViewChat
@@ -425,6 +430,9 @@ func (m Model) handleSlashCommand(input string) (tea.Model, tea.Cmd) {
 	case "/exp", "/experience", "/work":
 		m.view = ViewExperience
 		m.showWelcome = false
+	case "/writing", "/blog", "/posts":
+		m.view = ViewWriting
+		m.showWelcome = false
 	case "/clear", "/cls":
 		m.view = ViewChat
 		m.chatHistory = nil
@@ -465,6 +473,8 @@ func viewName(v View) string {
 		return "resume"
 	case ViewExperience:
 		return "experience"
+	case ViewWriting:
+		return "writing"
 	default:
 		return "unknown"
 	}
@@ -567,6 +577,8 @@ func (m *Model) updateViewport() {
 		content = ui.Resume(styles, m.resume, m.width)
 	case ViewExperience:
 		content = ui.Experience(styles, m.resume, m.width)
+	case ViewWriting:
+		content = ui.Writing(styles, m.resume, m.width)
 	}
 
 	m.viewport.SetContent(content)
@@ -699,6 +711,9 @@ func (m Model) renderHeader(styles theme.Styles) string {
 	case ViewExperience:
 		viewName = "EXPERIENCE"
 		viewStyle = styles.Orange
+	case ViewWriting:
+		viewName = "TRANSMISSIONS"
+		viewStyle = styles.Purple
 	}
 
 	status := ""
@@ -773,6 +788,7 @@ func (m Model) renderFooter(styles theme.Styles) string {
 			styles.Yellow.Render("^P") + styles.Dim.Render(" projects ") +
 			styles.Orange.Render("^E") + styles.Dim.Render(" exp ") +
 			styles.Neon.Render("^R") + styles.Dim.Render(" resume ") +
+			styles.Cyan.Render("^T") + styles.Dim.Render(" writing ") +
 			styles.Purple.Render("^H") + styles.Dim.Render(" help")
 	}
 	hintWidth := lipgloss.Width(hint)

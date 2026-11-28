@@ -1,57 +1,97 @@
 {
   "projects": [
     {
+      "id": "jot",
+      "name": "Jot",
+      "description": "Local-first Mac capture inbox (originally Slip): tap Shift twice and any selection lands as a markdown file you own. Rewritten from Electron to Rust on Rune (675 MB down to 91 MB), with a Raycast extension and an MCP server.",
+      "tech": ["Rust", "Rune", "Raycast", "MCP"],
+      "status": "active",
+      "links": {
+        "demo": "sayjot.xyz"
+      }
+    },
+    {
       "id": "ssh-portfolio",
-      "name": "SSH TUI Portfolio",
-      "description": "This very application! An SSH-accessible terminal portfolio built with Go, Bubble Tea, and Wish. Features a cyberpunk theme, AI-powered chat, and interactive command interface.",
+      "name": "mohak.tui",
+      "description": "This very application! An SSH terminal portfolio in Go with Bubble Tea, Wish, and an AI chat interface. Runs in Termux on a phone, proxied to tui.bmohak.xyz.",
       "tech": ["Go", "Bubble Tea", "Wish", "Lip Gloss"],
       "status": "active",
       "links": {
         "demo": "ssh bmohak.xyz",
-        "github": "github.com/mohak-bajaj/mohak-tui"
+        "github": "github.com/MohakBajaj/mohak.tui"
       }
     },
     {
-      "id": "cboarding",
-      "name": "CBoarding",
-      "description": "Whiteboard & Notes App equipped with ChatGPT powered rich text-editor for notes and a drawing canvas for whiteboard. Features include exporting notes and boards, with local storage persistence.",
-      "tech": ["React", "ChatGPT", "Canvas API", "TypeScript"],
+      "id": "syncup-dj",
+      "name": "SyncUp DJ",
+      "description": "Multiplayer live-coding jam booth built on shared Strudel patterns, timed rounds, and a live audience. Shipped over a weekend at the Cursor buildathon.",
+      "tech": ["TanStack Start", "Strudel", "AI SDK", "TypeScript"],
       "status": "active",
       "links": {
-        "demo": "cboarding.bmohak.xyz",
-        "github": "github.com/mohak-bajaj/cboarding"
+        "github": "github.com/MohakBajaj/syncup-djs"
       }
     },
     {
-      "id": "echo",
-      "name": "Echo",
-      "description": "A groundbreaking anonymous social media platform designed to amplify voices while maintaining user privacy and anonymity.",
-      "tech": ["React", "Node.js", "MongoDB", "WebSockets"],
-      "status": "completed",
+      "id": "copper",
+      "name": "Copper",
+      "description": "Local-first capture inbox for AI-assisted work, built on a native Zig core with no JS runtime in the binary.",
+      "tech": ["Zig", "TypeScript"],
+      "status": "active",
       "links": {
-        "github": "github.com/mohak-bajaj/echo"
+        "github": "github.com/MohakBajaj/copper"
       }
     },
     {
       "id": "uncut",
       "name": "Uncut",
-      "description": "Inspired by the Blind app, Uncut provides college students a platform to anonymously share their opinions. Built with a custom anonymous authentication system to maintain complete anonymity.",
+      "description": "Anonymous discussion board for college students, backed by a custom anonymous auth flow so privacy holds up.",
       "tech": ["Next.js", "PostgreSQL", "Auth.js", "TailwindCSS"],
       "status": "active",
       "links": {
         "demo": "uncut.bmohak.xyz",
-        "github": "github.com/mohak-bajaj/uncut"
+        "github": "github.com/MohakBajaj/uncut"
+      }
+    },
+    {
+      "id": "cboarding",
+      "name": "CBoarding",
+      "description": "Combined whiteboard and notes workspace with a GPT-powered rich text editor, drawing canvas, and export.",
+      "tech": ["React", "ChatGPT", "Canvas API", "TypeScript"],
+      "status": "active",
+      "links": {
+        "demo": "cboarding.bmohak.xyz",
+        "github": "github.com/MohakBajaj/CBoarding"
+      }
+    },
+    {
+      "id": "slip",
+      "name": "Slip",
+      "description": "The Electron prototype that became Jot: select text, hit a shortcut, save local markdown. Superseded by Jot.",
+      "tech": ["Electron", "Vite", "Base UI"],
+      "status": "completed",
+      "links": {
+        "github": "github.com/MohakBajaj/slip"
+      }
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "description": "Anonymous social feed built around ideas over profiles.",
+      "tech": ["React", "Node.js", "MongoDB", "WebSockets"],
+      "status": "completed",
+      "links": {
+        "github": "github.com/MohakBajaj/echo"
       }
     },
     {
       "id": "wordsmith",
       "name": "Wordsmith",
-      "description": "A comprehensive text utility tool for various text manipulation and formatting needs. Available as web app and Docker container.",
+      "description": "Text formatting and transformation utility packaged as both a web app and a Docker container.",
       "tech": ["React", "Docker", "TypeScript"],
       "status": "completed",
       "links": {
         "demo": "wordsmith.bmohak.xyz",
-        "github": "github.com/mohak-bajaj/wordsmith"
+        "github": "github.com/MohakBajaj/Wordsmith"
       }
     }
   ]

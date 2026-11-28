@@ -250,6 +250,7 @@ func Help(styles theme.Styles, width int) string {
 			styles.Yellow.Bold(true).Render("Alt+P") + styles.Dim.Render(" ") + styles.Muted.Render("projects"),
 			styles.Orange.Bold(true).Render("Alt+E") + styles.Dim.Render(" ") + styles.Muted.Render("experience"),
 			styles.Neon.Bold(true).Render("Alt+R") + styles.Dim.Render(" ") + styles.Muted.Render("resume"),
+			styles.Cyan.Bold(true).Render("Alt+T") + styles.Dim.Render(" ") + styles.Muted.Render("writing"),
 			styles.Cyan.Bold(true).Render("Alt+W") + styles.Dim.Render(" ") + styles.Muted.Render("home"),
 			styles.Cyan.Bold(true).Render("Alt+C") + styles.Dim.Render(" ") + styles.Muted.Render("clear chat"),
 			styles.Red.Bold(true).Render("Alt+Q") + styles.Dim.Render(" ") + styles.Muted.Render("quit"),
@@ -264,6 +265,7 @@ func Help(styles theme.Styles, width int) string {
 			styles.Green.Bold(true).Render("/about") + styles.Muted.Render(" profile"),
 			styles.Yellow.Bold(true).Render("/projects") + styles.Muted.Render(" list"),
 			styles.Yellow.Bold(true).Render("/open <id>") + styles.Muted.Render(" view"),
+			styles.Cyan.Bold(true).Render("/writing") + styles.Muted.Render(" posts"),
 			styles.Red.Bold(true).Render("/exit") + styles.Muted.Render(" quit"),
 		}
 		b.WriteString(box("SLASH", commands, styles, width))
@@ -274,6 +276,7 @@ func Help(styles theme.Styles, width int) string {
 			styles.Cyan.Bold(true).Render("Alt+") + styles.Muted.Render(" shortcuts"),
 			"A about, P projects",
 			"R resume, E exp",
+			"T writing",
 			"H help, Q quit",
 			"",
 			styles.Cyan.Bold(true).Render("Commands:"),
@@ -680,6 +683,31 @@ func Experience(styles theme.Styles, resume *content.Resume, width int) string {
 	b.WriteString("\n")
 
 	return b.String()
+}
+
+// Writing renders published posts
+func Writing(styles theme.Styles, resume *content.Resume, width int) string {
+	cw := contentWidth(boxWidth(width))
+
+	var lines []string
+	for i, p := range resume.Writing {
+		for _, tl := range wrapTextForBox(p.Title, cw-2, styles) {
+			lines = append(lines, styles.Neon.Bold(true).Render(tl))
+		}
+		lines = append(lines, styles.Muted.Render(p.Date)+styles.Dim.Render(" · ")+styles.Cyan.Render(p.Source))
+		for _, dl := range wrapTextForBox(p.Description, cw-4, styles) {
+			lines = append(lines, "  "+dl)
+		}
+		lines = append(lines, styles.Dim.Render("  ↗ ")+styles.Yellow.Render(p.URL))
+		if i < len(resume.Writing)-1 {
+			lines = append(lines, "", styles.Dim.Render("  "+strings.Repeat("─", min(cw-6, 36))), "")
+		}
+	}
+	if len(lines) == 0 {
+		lines = append(lines, styles.Muted.Render("Nothing published yet."))
+	}
+
+	return "\n" + box("WRITING", lines, styles, width) + "\n"
 }
 
 // ChatMessage renders a chat message
